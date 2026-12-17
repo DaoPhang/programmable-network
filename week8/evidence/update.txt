@@ -1,0 +1,55 @@
+# 1. Revision 2 (optional log leaf) against revision 1 in old/
+$ pyang --strict wic2005-intent.yang && echo CLEAN
+CLEAN
+[exit 0]
+$ diff -u old/wic2005-intent.yang wic2005-intent.yang | tail -n +3
+@@ -13,6 +13,11 @@
+      Node names are the keys used in intent.yaml, so validate.py only has to
+      wrap the YAML in the top-level container.";
+ 
++  revision 2026-12-18 {
++    description
++      "Revision 2: an optional log flag on ACL entries.";
++  }
++
+   revision 2026-12-17 {
+     description
+       "Initial revision: the rules from intent.yaml's comments.";
+@@ -136,6 +141,12 @@
+         description
+           "Destination port. Only for tcp or udp entries.";
+       }
++      leaf log {
++        type boolean;
++        description
++          "True to log the packets this entry matches. Optional: an entry
++           without it is the same as in revision 1.";
++      }
+     }
+   }
+ }
+[exit 0]
+$ pyang -P $M/ietf --check-update-from old/wic2005-intent.yang wic2005-intent.yang && echo COMPATIBLE
+COMPATIBLE
+[exit 0]
+
+# 2. One breaking change in a scratch copy: the ACL leaf src renamed to source
+$ mkdir -p scratch && cp wic2005-intent.yang scratch/
+[exit 0]
+$ sed -i "s/      leaf src {/      leaf source {/" scratch/wic2005-intent.yang
+[exit 0]
+$ diff -u wic2005-intent.yang scratch/wic2005-intent.yang | tail -n +3
+@@ -110,7 +110,7 @@
+         description
+           "Permit or deny the matching traffic.";
+       }
+-      leaf src {
++      leaf source {
+         type owner-prefix;
+         mandatory true;
+         description
+[exit 0]
+$ pyang -P $M/ietf --check-update-from old/wic2005-intent.yang scratch/wic2005-intent.yang && echo COMPATIBLE
+scratch/wic2005-intent.yang:91: error: the leaf 'src', defined at old/wic2005-intent.yang:108 is illegally removed
+scratch/wic2005-intent.yang:113: error: the mandatory node source is illegally added
+[exit 1]
