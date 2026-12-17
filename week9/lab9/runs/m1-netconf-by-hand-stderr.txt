@@ -1,0 +1,2 @@
+Warning: Permanently added '[sw1]:830' (RSA) to the list of known hosts.
+ssh exit: 255

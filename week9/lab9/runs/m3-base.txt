@@ -1,0 +1,49 @@
+$ python3 rc_vlan.py
+
+--- POST https://sw1/restconf/data/example-vlans:vlans ---
+{
+  "example-vlans:vlan": [
+    {
+      "id": 30,
+      "name": "cameras"
+    }
+  ]
+}
+→ 201 Created   (85 bytes sent, 0 bytes received)
+Location: /restconf/data/example-vlans:vlans/vlan=30
+
+--- PATCH https://sw1/restconf/data/example-vlans:ports/port=eth3 ---
+{
+  "example-vlans:port": [
+    {
+      "name": "eth3",
+      "access-vlan": 30
+    }
+  ]
+}
+→ 204 No Content   (91 bytes sent, 0 bytes received)
+
+--- GET https://sw1/restconf/data/example-vlans:vlans/vlan=30 ---
+→ 200 OK   (0 bytes sent, 111 bytes received)
+{
+  "example-vlans:vlan": [
+    {
+      "id": 30,
+      "name": "cameras",
+      "member-count": 1
+    }
+  ]
+}
+
+--- GET https://sw1/restconf/data/example-vlans:ports/port=eth3 ---
+→ 200 OK   (0 bytes sent, 119 bytes received)
+{
+  "example-vlans:port": [
+    {
+      "name": "eth3",
+      "access-vlan": 30,
+      "oper-status": "up"
+    }
+  ]
+}
+[exit 0]

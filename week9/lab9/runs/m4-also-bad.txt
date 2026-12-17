@@ -1,0 +1,89 @@
+$ python3 gn_vlan.py --also-bad
+
+--- Capabilities ---
+{
+  "supported_models": [
+    {
+      "name": "example-vlans",
+      "organization": "WIC2005 course",
+      "version": "2026-11-27"
+    }
+  ],
+  "supported_encodings": [
+    "json",
+    "json_ietf"
+  ],
+  "gnmi_version": "0.8.0"
+}
+
+--- Set ---
+{
+  "update": [
+    [
+      "/vlans/vlan[id=30]",
+      {
+        "name": "cameras"
+      }
+    ],
+    [
+      "/ports/port[name=eth3]",
+      {
+        "access-vlan": 30
+      }
+    ],
+    [
+      "/vlans/vlan[id=5000]",
+      {
+        "name": "too-big"
+      }
+    ]
+  ]
+}
+GRPC ERROR Host: sw1:9339, Error: Unsatisfied range - value "5000" is out of the allowed range. (path /example-vlans:vlans/vlan[id='5000']/id)
+
+Set FAILED — gRPC status INVALID_ARGUMENT: Unsatisfied range - value "5000" is out of the allowed range. (path /example-vlans:vlans/vlan[id='5000']/id)
+A gNMI Set is one transaction: if any part fails, none of it is applied. Check:
+
+--- Get after the failed Set ---
+{
+  "notification": [
+    {
+      "timestamp": 1797519740608964759,
+      "prefix": null,
+      "alias": null,
+      "atomic": false,
+      "update": [
+        {
+          "path": "vlans",
+          "val": {
+            "vlan": [
+              {
+                "id": 1,
+                "name": "default"
+              },
+              {
+                "id": 10,
+                "name": "users"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1797519740609013459,
+      "prefix": null,
+      "alias": null,
+      "atomic": false,
+      "update": [
+        {
+          "path": "ports/port[name=eth3]",
+          "val": {
+            "name": "eth3"
+          }
+        }
+      ]
+    }
+  ]
+}
+[exit 1]

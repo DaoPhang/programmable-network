@@ -1,0 +1,63 @@
+$ python3 gn_vlan.py --delete
+
+--- Capabilities ---
+{
+  "supported_models": [
+    {
+      "name": "example-vlans",
+      "organization": "WIC2005 course",
+      "version": "2026-11-27"
+    }
+  ],
+  "supported_encodings": [
+    "json",
+    "json_ietf"
+  ],
+  "gnmi_version": "0.8.0"
+}
+
+--- Set ---
+{
+  "delete": [
+    "/ports/port[name=eth3]/access-vlan",
+    "/vlans/vlan[id=30]"
+  ]
+}
+
+--- Set response ---
+{
+  "timestamp": 1797519739148947070,
+  "prefix": null,
+  "response": [
+    {
+      "path": "ports/port[name=eth3]/access-vlan",
+      "op": "DELETE"
+    },
+    {
+      "path": "vlans/vlan[id=30]",
+      "op": "DELETE"
+    }
+  ]
+}
+
+--- Get ---
+{
+  "notification": [
+    {
+      "timestamp": 1797519739150999270,
+      "prefix": null,
+      "alias": null,
+      "atomic": false,
+      "update": [
+        {
+          "path": "ports/port[name=eth3]",
+          "val": {
+            "name": "eth3",
+            "oper-status": "up"
+          }
+        }
+      ]
+    }
+  ]
+}
+[exit 0]

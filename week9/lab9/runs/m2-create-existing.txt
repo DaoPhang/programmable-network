@@ -1,0 +1,41 @@
+$ python3 nc_vlan.py --op create
+Connected to sw1: NETCONF session 6
+:candidate supported? True
+
+--- lock: sent (42 bytes) ---
+<lock><target><candidate/></target></lock>
+
+--- lock: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:fe646fab-f0a4-41c6-a546-1a7e5663a690">
+  <ok />
+</rpc-reply>
+
+--- edit-config: sent (384 bytes) ---
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <vlans xmlns="urn:example:vlans">
+    <vlan xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="create">
+      <id>30</id>
+      <name>cameras</name>
+    </vlan>
+  </vlans>
+  <ports xmlns="urn:example:vlans">
+    <port>
+      <name>eth3</name>
+      <access-vlan>30</access-vlan>
+    </port>
+  </ports>
+</config>
+
+--- edit-config: rpc-error (352 bytes) ---
+<rpc-error xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+    <error-type>application</error-type>
+    <error-tag>data-exists</error-tag>
+    <error-severity>error</error-severity>
+    <error-path>/example-vlans:vlans/vlan[id='30']</error-path>
+    <error-message xml:lang="en">Node "vlan" to be created already exists.</error-message>
+  </rpc-error>
+
+edit-config FAILED: data-exists — Node "vlan" to be created already exists.
+
+Discarded the candidate's changes: nothing was committed.
+[exit 1]

@@ -1,0 +1,5 @@
+== sw1.log
+15:01:58 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+15:01:58 sw1 RESTCONF GET /restconf/data/example-vlans:ports/port=eth3 → 200   [145 bytes in, 253 bytes out]
+15:01:58 sw1 RESTCONF GET /restconf/data/example-vlans:ports/port=eth9 → 404   [145 bytes in, 430 bytes out]
+== sw2.log

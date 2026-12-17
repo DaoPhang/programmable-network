@@ -1,0 +1,10 @@
+$ curl -sk -u admin:admin https://sw1/restconf/data/example-vlans:vlans?content=config
+{"example-vlans:vlans":{"vlan":[{"id":1,"name":"default"},{"id":10,"name":"users"}]}}
+$ curl -sk -u admin:admin https://sw1/restconf/data/example-vlans:ports/port=eth3?content=config
+{"example-vlans:port":[{"name":"eth3","enabled":true}]}
+$ curl -sk -u admin:admin https://sw1/restconf/data/example-vlans:ports/port=uplink?content=config
+{"example-vlans:port":[{"name":"uplink","trunk-vlans":[10]}]}
+$ curl -sk -u admin:admin https://sw2/restconf/data/example-vlans:vlans?content=config
+{"example-vlans:vlans":{"vlan":[{"id":1,"name":"default"},{"id":10,"name":"users"}]}}
+$ curl -sk -u admin:admin https://sw2/restconf/data/example-vlans:ports/port=uplink?content=config
+{"example-vlans:port":[{"name":"uplink","trunk-vlans":[10]}]}

@@ -1,0 +1,9 @@
+== sw1.log
+14:58:21 sw1 NETCONF session 7 opened by 127.0.0.1:43460 (base:1.1, chunked framing)
+14:58:22 sw1 NETCONF session 7: <lock> → ok   [222 bytes in, 140 bytes out]
+14:58:22 sw1 NETCONF session 7: <edit-config> → invalid-value: Unsatisfied pattern - "Cameras" does not conform to "[a-z][a-z0-9-]*".   [526 bytes in, 474 bytes out]
+14:58:22 sw1 NETCONF session 7: <discard-changes> → ok   [186 bytes in, 140 bytes out]
+14:58:22 sw1 NETCONF session 7: <unlock> → ok   [226 bytes in, 140 bytes out]
+14:58:22 sw1 NETCONF session 7: <close-session> → ok   [184 bytes in, 140 bytes out]
+14:58:22 sw1 NETCONF session 7 closed
+== sw2.log

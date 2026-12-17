@@ -1,0 +1,58 @@
+$ python3 gn_vlan.py --subscribe "/ports/port[name=eth3]/oper-status"
+
+--- Subscribe (STREAM, ON_CHANGE) ---
+{
+  "subscription": [
+    {
+      "path": "/ports/port[name=eth3]/oper-status",
+      "mode": "on_change"
+    }
+  ],
+  "mode": "stream",
+  "encoding": "json_ietf"
+}
+
+Waiting for updates — change something from another terminal. Ctrl-C to stop.
+
+--- update ---
+{
+  "update": {
+    "update": [
+      {
+        "path": "ports/port[name=eth3]/oper-status",
+        "val": "up"
+      }
+    ],
+    "timestamp": 1797519742020613541
+  },
+  "sync_response": true
+}
+
+--- update ---
+{
+  "update": {
+    "update": [
+      {
+        "path": "ports/port[name=eth3]/oper-status",
+        "val": "down"
+      }
+    ],
+    "timestamp": 1797519745863686438
+  }
+}
+
+--- update ---
+{
+  "update": {
+    "update": [
+      {
+        "path": "ports/port[name=eth3]/oper-status",
+        "val": "up"
+      }
+    ],
+    "timestamp": 1797519748923405805
+  }
+}
+
+Subscription stopped.
+[exit 0]

@@ -1,0 +1,13 @@
+== sw1.log
+15:02:33 sw1 gNMI Capabilities → OK   [0 bytes in, 56 bytes out]
+15:02:33 sw1 gNMI Subscribe STREAM: /vlans (ON_CHANGE)
+15:02:37 sw1 NETCONF session 17 opened by 127.0.0.1:39210 (base:1.1, chunked framing)
+15:02:37 sw1 NETCONF session 17: <lock> → ok   [222 bytes in, 140 bytes out]
+15:02:37 sw1 NETCONF session 17: <edit-config> → ok   [526 bytes in, 140 bytes out]
+15:02:37 sw1 NETCONF session 17: <validate> → ok   [230 bytes in, 140 bytes out]
+15:02:37 sw1 NETCONF session 17: COMMIT
+15:02:37 sw1 NETCONF session 17: <commit> → ok   [177 bytes in, 140 bytes out]
+15:02:37 sw1 NETCONF session 17: <unlock> → ok   [226 bytes in, 140 bytes out]
+15:02:37 sw1 NETCONF session 17: <get-config> → ok   [376 bytes in, 600 bytes out]
+15:02:37 sw1 NETCONF session 17: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:02:37 sw1 NETCONF session 17 closed

@@ -1,0 +1,55 @@
+$ bash -c disc
+$ curl -sk https://sw1/.well-known/host-meta
+<XRD xmlns='http://docs.oasis-open.org/ns/xri/xrd-1.0'>
+  <Link rel='restconf' href='/restconf'/>
+</XRD>
+
+$ curl -sk -u admin:admin https://sw1/restconf
+{
+  "ietf-restconf:restconf": {
+    "data": {},
+    "operations": {},
+    "yang-library-version": "2019-01-04"
+  }
+}
+
+$ curl -sk -u admin:admin https://sw1/restconf/data/example-vlans:vlans
+{
+  "example-vlans:vlans": {
+    "vlan": [
+      {
+        "id": 1,
+        "name": "default",
+        "member-count": 0
+      },
+      {
+        "id": 10,
+        "name": "users",
+        "member-count": 3
+      }
+    ]
+  }
+}
+
+$ curl -sk -u admin:admin https://sw1/restconf/data/example-vlans:vlans?content=config
+{
+  "example-vlans:vlans": {
+    "vlan": [
+      {
+        "id": 1,
+        "name": "default"
+      },
+      {
+        "id": 10,
+        "name": "users"
+      }
+    ]
+  }
+}
+
+$ curl -sk -u admin:admin https://sw1/restconf/data/example-vlans:ports/port=eth4/oper-status
+{
+  "example-vlans:oper-status": "down"
+}
+
+[exit 0]

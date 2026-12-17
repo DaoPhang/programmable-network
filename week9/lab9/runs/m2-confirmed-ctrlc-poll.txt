@@ -1,0 +1,6 @@
+15:00:28 VLAN 30 on sw1: 404
+15:00:32 VLAN 30 on sw1: 200
+15:00:36 VLAN 30 on sw1: 200
+15:00:36 sending SIGINT (Ctrl-C) to pid 639
+15:00:36 VLAN 30 on sw1: 404
+15:00:37 VLAN 30 on sw1: 404

@@ -1,0 +1,7 @@
+== sw1.log
+15:02:17 sw1 gNMI Capabilities → OK   [0 bytes in, 56 bytes out]
+15:02:17 sw1 gNMI Capabilities → OK   [0 bytes in, 56 bytes out]
+15:02:17 sw1 gNMI Set (0 delete, 0 replace, 2 update): running changed
+15:02:17 sw1 gNMI Set → OK   [114 bytes in, 80 bytes out]
+15:02:17 sw1 gNMI Get /vlans/vlan[id=30], /ports/port[name=eth3] → OK   [66 bytes in, 202 bytes out]
+== sw2.log

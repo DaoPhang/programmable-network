@@ -1,0 +1,84 @@
+<hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <capabilities>
+    <capability>urn:ietf:params:netconf:base:1.0</capability>
+    <capability>urn:ietf:params:netconf:base:1.1</capability>
+    <capability>urn:ietf:params:netconf:capability:candidate:1.0</capability>
+    <capability>urn:ietf:params:netconf:capability:confirmed-commit:1.1</capability>
+    <capability>urn:ietf:params:netconf:capability:validate:1.1</capability>
+    <capability>urn:ietf:params:netconf:capability:rollback-on-error:1.0</capability>
+    <capability>urn:example:vlans?module=example-vlans&amp;revision=2026-11-27</capability>
+  </capabilities>
+  <session-id>3</session-id>
+</hello>
+]]>]]>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="1">
+  <data>
+    <vlans xmlns="urn:example:vlans">
+      <vlan>
+        <id>1</id>
+        <name>default</name>
+      </vlan>
+      <vlan>
+        <id>10</id>
+        <name>users</name>
+      </vlan>
+    </vlans>
+    <ports xmlns="urn:example:vlans">
+      <port>
+        <name>eth1</name>
+        <access-vlan>10</access-vlan>
+      </port>
+      <port>
+        <name>eth2</name>
+        <access-vlan>10</access-vlan>
+      </port>
+      <port>
+        <name>eth3</name>
+      </port>
+      <port>
+        <name>eth4</name>
+        <enabled>false</enabled>
+      </port>
+      <port>
+        <name>uplink</name>
+        <trunk-vlans>10</trunk-vlans>
+      </port>
+    </ports>
+  </data>
+</rpc-reply>
+]]>]]>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="2">
+  <data>
+    <ports xmlns="urn:example:vlans">
+      <port>
+        <name>eth1</name>
+        <access-vlan>10</access-vlan>
+        <oper-status>up</oper-status>
+      </port>
+      <port>
+        <name>eth2</name>
+        <access-vlan>10</access-vlan>
+        <oper-status>up</oper-status>
+      </port>
+      <port>
+        <name>eth3</name>
+        <oper-status>up</oper-status>
+      </port>
+      <port>
+        <name>eth4</name>
+        <enabled>false</enabled>
+        <oper-status>down</oper-status>
+      </port>
+      <port>
+        <name>uplink</name>
+        <trunk-vlans>10</trunk-vlans>
+        <oper-status>up</oper-status>
+      </port>
+    </ports>
+  </data>
+</rpc-reply>
+]]>]]>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="3">
+  <ok />
+</rpc-reply>
+]]>]]>

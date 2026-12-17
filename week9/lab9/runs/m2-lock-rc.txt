@@ -1,0 +1,24 @@
+$ python3 rc_vlan.py
+
+--- POST https://sw1/restconf/data/example-vlans:vlans ---
+{
+  "example-vlans:vlan": [
+    {
+      "id": 30,
+      "name": "cameras"
+    }
+  ]
+}
+→ 409 Conflict   (85 bytes sent, 222 bytes received)
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "protocol",
+        "error-tag": "in-use",
+        "error-message": "The candidate datastore is locked by NETCONF session 11."
+      }
+    ]
+  }
+}
+[exit 1]

@@ -1,0 +1,5 @@
+14:57:36 sw1 NETCONF session 3 opened by 127.0.0.1:57622 (base:1.0, ]]>]]> framing)
+14:57:37 sw1 NETCONF session 3: <get-config> → ok   [128 bytes in, 771 bytes out]
+14:57:38 sw1 NETCONF session 3: <get> → ok   [153 bytes in, 763 bytes out]
+14:57:39 sw1 NETCONF session 3: <close-session> → ok   [92 bytes in, 96 bytes out]
+14:57:39 sw1 NETCONF session 3 closed

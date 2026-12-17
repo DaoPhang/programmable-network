@@ -1,0 +1,8 @@
+== sw1.log
+15:01:51 sw1 RESTCONF POST /restconf/data/example-vlans:vlans: running changed
+15:01:51 sw1 RESTCONF POST /restconf/data/example-vlans:vlans → 201   [373 bytes in, 175 bytes out]
+15:01:51 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth3: running changed
+15:01:51 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth3 → 204   [390 bytes in, 124 bytes out]
+15:01:51 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [233 bytes in, 271 bytes out]
+15:01:51 sw1 RESTCONF GET /restconf/data/example-vlans:ports/port=eth3 → 200   [235 bytes in, 279 bytes out]
+== sw2.log

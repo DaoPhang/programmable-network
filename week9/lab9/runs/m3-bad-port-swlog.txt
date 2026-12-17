@@ -1,0 +1,5 @@
+== sw1.log
+15:01:56 sw1 RESTCONF POST /restconf/data/example-vlans:vlans: running changed
+15:01:56 sw1 RESTCONF POST /restconf/data/example-vlans:vlans → 201   [373 bytes in, 175 bytes out]
+15:01:56 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth9 → 404   [390 bytes in, 491 bytes out]
+== sw2.log

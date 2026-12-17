@@ -1,0 +1,25 @@
+$ python3 rc_vlan.py --name Cameras
+
+--- POST https://sw1/restconf/data/example-vlans:vlans ---
+{
+  "example-vlans:vlan": [
+    {
+      "id": 30,
+      "name": "Cameras"
+    }
+  ]
+}
+→ 400 Bad Request   (85 bytes sent, 315 bytes received)
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "application",
+        "error-tag": "invalid-value",
+        "error-path": "/example-vlans:vlans/vlan[id='30']/name",
+        "error-message": "Unsatisfied pattern - \"Cameras\" does not conform to \"[a-z][a-z0-9-]*\"."
+      }
+    ]
+  }
+}
+[exit 1]

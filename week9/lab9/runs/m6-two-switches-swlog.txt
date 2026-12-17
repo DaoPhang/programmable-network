@@ -1,0 +1,20 @@
+== sw1.log
+15:03:58 sw1 NETCONF session 19 opened by 127.0.0.1:60464 (base:1.1, chunked framing)
+15:03:58 sw1 NETCONF session 19: <edit-config> → ok   [473 bytes in, 140 bytes out]
+15:03:58 sw1 NETCONF session 19: COMMIT
+15:03:58 sw1 NETCONF session 19: <commit> → ok   [177 bytes in, 140 bytes out]
+15:03:58 sw1 NETCONF session 19: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:03:58 sw1 NETCONF session 19 closed
+15:03:59 sw1 NETCONF session 20 opened by 127.0.0.1:58702 (base:1.1, chunked framing)
+15:03:59 sw1 NETCONF session 20: <get-config> → ok   [329 bytes in, 277 bytes out]
+15:03:59 sw1 NETCONF session 20: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:03:59 sw1 NETCONF session 20 closed
+== sw2.log
+15:03:58 sw2 NETCONF session 3 opened by 127.0.0.1:50760 (base:1.1, chunked framing)
+15:03:58 sw2 NETCONF session 3: <edit-config> → data-exists: Node "vlan" to be created already exists.   [475 bytes in, 438 bytes out]
+15:03:58 sw2 NETCONF session 3: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:03:58 sw2 NETCONF session 3 closed
+15:03:59 sw2 NETCONF session 4 opened by 127.0.0.1:50764 (base:1.1, chunked framing)
+15:03:59 sw2 NETCONF session 4: <get-config> → ok   [329 bytes in, 285 bytes out]
+15:03:59 sw2 NETCONF session 4: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:03:59 sw2 NETCONF session 4 closed

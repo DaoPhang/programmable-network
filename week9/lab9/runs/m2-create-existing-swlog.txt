@@ -1,0 +1,9 @@
+== sw1.log
+14:58:19 sw1 NETCONF session 6 opened by 127.0.0.1:43444 (base:1.1, chunked framing)
+14:58:20 sw1 NETCONF session 6: <lock> → ok   [222 bytes in, 140 bytes out]
+14:58:20 sw1 NETCONF session 6: <edit-config> → data-exists: Node "vlan" to be created already exists.   [527 bytes in, 438 bytes out]
+14:58:20 sw1 NETCONF session 6: <discard-changes> → ok   [186 bytes in, 140 bytes out]
+14:58:20 sw1 NETCONF session 6: <unlock> → ok   [226 bytes in, 140 bytes out]
+14:58:20 sw1 NETCONF session 6: <close-session> → ok   [184 bytes in, 140 bytes out]
+14:58:20 sw1 NETCONF session 6 closed
+== sw2.log

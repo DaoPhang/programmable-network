@@ -1,0 +1,6 @@
+== sw1.log
+15:01:54 sw1 RESTCONF DELETE /restconf/data/example-vlans:ports/port=eth3/access-vlan: running changed
+15:01:54 sw1 RESTCONF DELETE /restconf/data/example-vlans:ports/port=eth3/access-vlan → 204   [269 bytes in, 124 bytes out]
+15:01:54 sw1 RESTCONF DELETE /restconf/data/example-vlans:vlans/vlan=30: running changed
+15:01:54 sw1 RESTCONF DELETE /restconf/data/example-vlans:vlans/vlan=30 → 204   [255 bytes in, 124 bytes out]
+== sw2.log

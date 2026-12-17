@@ -1,0 +1,75 @@
+$ python3 nc_vlan.py --delete
+Connected to sw1: NETCONF session 16
+:candidate supported? True
+
+--- lock: sent (42 bytes) ---
+<lock><target><candidate/></target></lock>
+
+--- lock: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:97316dd8-1fb3-43d7-b0c5-e892021a206a">
+  <ok />
+</rpc-reply>
+
+--- edit-config: sent (415 bytes) ---
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <ports xmlns="urn:example:vlans">
+    <port>
+      <name>eth3</name>
+      <access-vlan xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="remove"/>
+    </port>
+  </ports>
+  <vlans xmlns="urn:example:vlans">
+    <vlan xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="remove">
+      <id>30</id>
+    </vlan>
+  </vlans>
+</config>
+
+--- edit-config: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:92bcabc4-c646-4636-835c-179e9b55b06c">
+  <ok />
+</rpc-reply>
+
+--- validate: sent (50 bytes) ---
+<validate><source><candidate/></source></validate>
+
+--- validate: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:a35f2ca1-adf8-47d8-ac42-efc00b87d40c">
+  <ok />
+</rpc-reply>
+
+--- commit: sent (9 bytes) ---
+<commit/>
+
+--- commit: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:2af4fb5e-d8ba-42ff-b8a5-5c519564039a">
+  <ok />
+</rpc-reply>
+
+--- get-config: sent (196 bytes) ---
+<get-config><source><running/></source><filter type="subtree">
+  <vlans xmlns="urn:example:vlans"/>
+  <ports xmlns="urn:example:vlans"><port><name>eth3</name></port></ports>
+</filter></get-config>
+
+--- get-config: reply (454 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:cb52f7a1-1427-44cf-8a74-385e02f9e595">
+  <data>
+    <vlans xmlns="urn:example:vlans">
+      <vlan>
+        <id>1</id>
+        <name>default</name>
+      </vlan>
+      <vlan>
+        <id>10</id>
+        <name>users</name>
+      </vlan>
+    </vlans>
+    <ports xmlns="urn:example:vlans">
+      <port>
+        <name>eth3</name>
+      </port>
+    </ports>
+  </data>
+</rpc-reply>
+[exit 0]

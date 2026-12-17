@@ -1,0 +1,6 @@
+== sw1.log
+15:02:20 sw1 gNMI Capabilities → OK   [0 bytes in, 56 bytes out]
+15:02:20 sw1 gNMI Capabilities → OK   [0 bytes in, 56 bytes out]
+15:02:20 sw1 gNMI Set — nothing applied → INVALID_ARGUMENT: Unsatisfied range - value "5000" is out of the allowed range. (path /example-vlans:vlans/vlan[id='5000']/id)
+15:02:20 sw1 gNMI Get /vlans, /ports/port[name=eth3] → OK   [50 bytes in, 165 bytes out]
+== sw2.log

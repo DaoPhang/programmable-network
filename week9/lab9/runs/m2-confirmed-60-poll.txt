@@ -1,0 +1,16 @@
+$ curl -sk -u admin:admin -o /dev/null -w "%{http_code}\n" https://sw1/restconf/data/example-vlans:vlans/vlan=30   (every 5 s)
+14:59:16 VLAN 30 on sw1: 404
+14:59:21 VLAN 30 on sw1: 200
+14:59:26 VLAN 30 on sw1: 200
+14:59:31 VLAN 30 on sw1: 200
+14:59:36 VLAN 30 on sw1: 200
+14:59:41 VLAN 30 on sw1: 200
+14:59:46 VLAN 30 on sw1: 200
+14:59:51 VLAN 30 on sw1: 200
+14:59:56 VLAN 30 on sw1: 200
+15:00:02 VLAN 30 on sw1: 200
+15:00:07 VLAN 30 on sw1: 200
+15:00:12 VLAN 30 on sw1: 200
+15:00:17 VLAN 30 on sw1: 404
+15:00:22 VLAN 30 on sw1: 404
+15:00:27 VLAN 30 on sw1: 404

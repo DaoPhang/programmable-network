@@ -1,0 +1,40 @@
+== sw1
+tcp sw1:830 open
+tcp sw1:443 open
+tcp sw1:9339 open
+NETCONF sw1:830 session 1, :candidate=True
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/usr/local/lib/python3.12/site-packages/pygnmi/client.py", line 143, in __enter__
+    return self.connect()
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pygnmi/client.py", line 291, in connect
+    self.wait_for_connect(timeout)
+  File "/usr/local/lib/python3.12/site-packages/pygnmi/client.py", line 313, in wait_for_connect
+    grpc.channel_ready_future(self.__channel).result(timeout=timeout)
+  File "/usr/local/lib/python3.12/site-packages/grpc/_utilities.py", line 160, in result
+    self._block(timeout)
+  File "/usr/local/lib/python3.12/site-packages/grpc/_utilities.py", line 105, in _block
+    raise grpc.FutureTimeoutError()
+grpc.FutureTimeoutError
+RESTCONF sw1:443 GET /restconf -> 200
+== sw2
+tcp sw2:830 open
+tcp sw2:443 open
+tcp sw2:9339 open
+NETCONF sw2:830 session 1, :candidate=True
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/usr/local/lib/python3.12/site-packages/pygnmi/client.py", line 143, in __enter__
+    return self.connect()
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pygnmi/client.py", line 291, in connect
+    self.wait_for_connect(timeout)
+  File "/usr/local/lib/python3.12/site-packages/pygnmi/client.py", line 313, in wait_for_connect
+    grpc.channel_ready_future(self.__channel).result(timeout=timeout)
+  File "/usr/local/lib/python3.12/site-packages/grpc/_utilities.py", line 160, in result
+    self._block(timeout)
+  File "/usr/local/lib/python3.12/site-packages/grpc/_utilities.py", line 105, in _block
+    raise grpc.FutureTimeoutError()
+grpc.FutureTimeoutError
+RESTCONF sw2:443 GET /restconf -> 200

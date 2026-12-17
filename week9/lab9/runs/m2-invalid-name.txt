@@ -1,0 +1,41 @@
+$ python3 nc_vlan.py --name Cameras
+Connected to sw1: NETCONF session 7
+:candidate supported? True
+
+--- lock: sent (42 bytes) ---
+<lock><target><candidate/></target></lock>
+
+--- lock: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:5f4e904e-d0cf-461b-81a3-39591f24500e">
+  <ok />
+</rpc-reply>
+
+--- edit-config: sent (383 bytes) ---
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <vlans xmlns="urn:example:vlans">
+    <vlan xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="merge">
+      <id>30</id>
+      <name>Cameras</name>
+    </vlan>
+  </vlans>
+  <ports xmlns="urn:example:vlans">
+    <port>
+      <name>eth3</name>
+      <access-vlan>30</access-vlan>
+    </port>
+  </ports>
+</config>
+
+--- edit-config: rpc-error (388 bytes) ---
+<rpc-error xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+    <error-type>application</error-type>
+    <error-tag>invalid-value</error-tag>
+    <error-severity>error</error-severity>
+    <error-path>/example-vlans:vlans/vlan[id='30']/name</error-path>
+    <error-message xml:lang="en">Unsatisfied pattern - "Cameras" does not conform to "[a-z][a-z0-9-]*".</error-message>
+  </rpc-error>
+
+edit-config FAILED: invalid-value — Unsatisfied pattern - "Cameras" does not conform to "[a-z][a-z0-9-]*".
+
+Discarded the candidate's changes: nothing was committed.
+[exit 1]

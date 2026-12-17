@@ -1,0 +1,39 @@
+$ python3 rc_vlan.py --port eth9
+
+--- POST https://sw1/restconf/data/example-vlans:vlans ---
+{
+  "example-vlans:vlan": [
+    {
+      "id": 30,
+      "name": "cameras"
+    }
+  ]
+}
+→ 201 Created   (85 bytes sent, 0 bytes received)
+Location: /restconf/data/example-vlans:vlans/vlan=30
+
+--- PATCH https://sw1/restconf/data/example-vlans:ports/port=eth9 ---
+{
+  "example-vlans:port": [
+    {
+      "name": "eth9",
+      "access-vlan": 30
+    }
+  ]
+}
+→ 404 Not Found   (91 bytes sent, 324 bytes received)
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "application",
+        "error-tag": "data-missing",
+        "error-path": "/example-vlans:ports/port[name='eth9']",
+        "error-message": "No port with key \"eth9\": PATCH changes existing data. Use POST or PUT to create it."
+      }
+    ]
+  }
+}
+
+The port change failed — but VLAN 30 is already live: each request applied on its own.
+[exit 1]

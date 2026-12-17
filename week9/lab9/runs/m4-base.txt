@@ -1,0 +1,90 @@
+$ python3 gn_vlan.py
+
+--- Capabilities ---
+{
+  "supported_models": [
+    {
+      "name": "example-vlans",
+      "organization": "WIC2005 course",
+      "version": "2026-11-27"
+    }
+  ],
+  "supported_encodings": [
+    "json",
+    "json_ietf"
+  ],
+  "gnmi_version": "0.8.0"
+}
+
+--- Set ---
+{
+  "update": [
+    [
+      "/vlans/vlan[id=30]",
+      {
+        "name": "cameras"
+      }
+    ],
+    [
+      "/ports/port[name=eth3]",
+      {
+        "access-vlan": 30
+      }
+    ]
+  ]
+}
+
+--- Set response ---
+{
+  "timestamp": 1797519737601539221,
+  "prefix": null,
+  "response": [
+    {
+      "path": "vlans/vlan[id=30]",
+      "op": "UPDATE"
+    },
+    {
+      "path": "ports/port[name=eth3]",
+      "op": "UPDATE"
+    }
+  ]
+}
+
+--- Get ---
+{
+  "notification": [
+    {
+      "timestamp": 1797519737603577321,
+      "prefix": null,
+      "alias": null,
+      "atomic": false,
+      "update": [
+        {
+          "path": "vlans/vlan[id=30]",
+          "val": {
+            "id": 30,
+            "name": "cameras",
+            "member-count": 1
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1797519737604048821,
+      "prefix": null,
+      "alias": null,
+      "atomic": false,
+      "update": [
+        {
+          "path": "ports/port[name=eth3]",
+          "val": {
+            "name": "eth3",
+            "access-vlan": 30,
+            "oper-status": "up"
+          }
+        }
+      ]
+    }
+  ]
+}
+[exit 0]

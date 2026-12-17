@@ -1,0 +1,73 @@
+$ python3 gn_vlan.py --subscribe "/vlans"
+
+--- Subscribe (STREAM, ON_CHANGE) ---
+{
+  "subscription": [
+    {
+      "path": "/vlans",
+      "mode": "on_change"
+    }
+  ],
+  "mode": "stream",
+  "encoding": "json_ietf"
+}
+
+Waiting for updates — change something from another terminal. Ctrl-C to stop.
+
+--- update ---
+{
+  "update": {
+    "update": [
+      {
+        "path": "vlans/vlan[id=1]/id",
+        "val": 1
+      },
+      {
+        "path": "vlans/vlan[id=1]/member-count",
+        "val": 0
+      },
+      {
+        "path": "vlans/vlan[id=1]/name",
+        "val": "default"
+      },
+      {
+        "path": "vlans/vlan[id=10]/id",
+        "val": 10
+      },
+      {
+        "path": "vlans/vlan[id=10]/member-count",
+        "val": 3
+      },
+      {
+        "path": "vlans/vlan[id=10]/name",
+        "val": "users"
+      }
+    ],
+    "timestamp": 1797519753180969405
+  },
+  "sync_response": true
+}
+
+--- update ---
+{
+  "update": {
+    "update": [
+      {
+        "path": "vlans/vlan[id=30]/id",
+        "val": 30
+      },
+      {
+        "path": "vlans/vlan[id=30]/member-count",
+        "val": 1
+      },
+      {
+        "path": "vlans/vlan[id=30]/name",
+        "val": "cameras"
+      }
+    ],
+    "timestamp": 1797519757674932503
+  }
+}
+
+Subscription stopped.
+[exit 0]

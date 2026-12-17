@@ -1,0 +1,15 @@
+GRPC_DNS_RESOLVER=native
+== sw1
+tcp sw1:830 open
+tcp sw1:443 open
+tcp sw1:9339 open
+NETCONF sw1:830 session 2, :candidate=True
+gNMI sw1:9339 version 0.8.0, encodings ['json', 'json_ietf'], models ['example-vlans']
+RESTCONF sw1:443 GET /restconf -> 200
+== sw2
+tcp sw2:830 open
+tcp sw2:443 open
+tcp sw2:9339 open
+NETCONF sw2:830 session 2, :candidate=True
+gNMI sw2:9339 version 0.8.0, encodings ['json', 'json_ietf'], models ['example-vlans']
+RESTCONF sw2:443 GET /restconf -> 200

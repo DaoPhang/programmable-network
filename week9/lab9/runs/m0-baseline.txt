@@ -1,0 +1,100 @@
+=== sw1: GET https://sw1/restconf/data/example-vlans:vlans
+{
+  "example-vlans:vlans": {
+    "vlan": [
+      {
+        "id": 1,
+        "name": "default",
+        "member-count": 0
+      },
+      {
+        "id": 10,
+        "name": "users",
+        "member-count": 3
+      }
+    ]
+  }
+}
+
+=== sw1: GET https://sw1/restconf/data/example-vlans:ports
+{
+  "example-vlans:ports": {
+    "port": [
+      {
+        "name": "eth1",
+        "access-vlan": 10,
+        "oper-status": "up"
+      },
+      {
+        "name": "eth2",
+        "access-vlan": 10,
+        "oper-status": "up"
+      },
+      {
+        "name": "eth3",
+        "oper-status": "up"
+      },
+      {
+        "name": "eth4",
+        "enabled": false,
+        "oper-status": "down"
+      },
+      {
+        "name": "uplink",
+        "trunk-vlans": [
+          10
+        ],
+        "oper-status": "up"
+      }
+    ]
+  }
+}
+
+=== sw2: GET https://sw2/restconf/data/example-vlans:vlans
+{
+  "example-vlans:vlans": {
+    "vlan": [
+      {
+        "id": 1,
+        "name": "default",
+        "member-count": 0
+      },
+      {
+        "id": 10,
+        "name": "users",
+        "member-count": 3
+      },
+      {
+        "id": 30,
+        "name": "legacy-printers",
+        "member-count": 0
+      }
+    ]
+  }
+}
+
+=== sw2: GET https://sw2/restconf/data/example-vlans:ports
+{
+  "example-vlans:ports": {
+    "port": [
+      {
+        "name": "eth1",
+        "access-vlan": 10,
+        "oper-status": "up"
+      },
+      {
+        "name": "eth2",
+        "access-vlan": 10,
+        "oper-status": "up"
+      },
+      {
+        "name": "uplink",
+        "trunk-vlans": [
+          10
+        ],
+        "oper-status": "up"
+      }
+    ]
+  }
+}
+

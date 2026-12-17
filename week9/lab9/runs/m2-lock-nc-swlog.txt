@@ -1,0 +1,6 @@
+== sw1.log
+14:58:57 sw1 NETCONF session 12 opened by 127.0.0.1:40796 (base:1.1, chunked framing)
+14:58:57 sw1 NETCONF session 12: <lock> → lock-denied: Lock failed: the candidate is already locked by session 11.   [222 bytes in, 458 bytes out]
+14:58:57 sw1 NETCONF session 12: <close-session> → ok   [184 bytes in, 140 bytes out]
+14:58:57 sw1 NETCONF session 12 closed
+== sw2.log

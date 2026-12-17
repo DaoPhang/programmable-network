@@ -1,0 +1,25 @@
+$ python3 rc_vlan.py
+
+--- POST https://sw1/restconf/data/example-vlans:vlans ---
+{
+  "example-vlans:vlan": [
+    {
+      "id": 30,
+      "name": "cameras"
+    }
+  ]
+}
+→ 409 Conflict   (85 bytes sent, 277 bytes received)
+{
+  "ietf-restconf:errors": {
+    "error": [
+      {
+        "error-type": "application",
+        "error-tag": "data-exists",
+        "error-path": "/example-vlans:vlans/vlan[id='30']",
+        "error-message": "Node \"vlan\" to be created already exists."
+      }
+    ]
+  }
+}
+[exit 1]

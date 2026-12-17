@@ -1,0 +1,5 @@
+15:02:25 $ curl ... -X PATCH -d '{"example-vlans:enabled": false}' https://sw1/restconf/data/example-vlans:ports/port=eth3/enabled
+[HTTP 204]
+15:02:28 $ curl ... -X PATCH -d '{"example-vlans:enabled": true}' https://sw1/restconf/data/example-vlans:ports/port=eth3/enabled
+[HTTP 204]
+15:02:31 sending SIGINT (Ctrl-C) to subscriber pid 925

@@ -1,0 +1,9 @@
+== sw1.log
+14:58:23 sw1 NETCONF session 8 opened by 127.0.0.1:43470 (base:1.1, chunked framing)
+14:58:24 sw1 NETCONF session 8: <lock> → ok   [222 bytes in, 140 bytes out]
+14:58:24 sw1 NETCONF session 8: <edit-config> → operation-not-supported: This device has no :writable-running capability: edit the candidate, then commit.   [524 bytes in, 423 bytes out]
+14:58:24 sw1 NETCONF session 8: <discard-changes> → ok   [186 bytes in, 140 bytes out]
+14:58:24 sw1 NETCONF session 8: <unlock> → ok   [226 bytes in, 140 bytes out]
+14:58:24 sw1 NETCONF session 8: <close-session> → ok   [184 bytes in, 140 bytes out]
+14:58:24 sw1 NETCONF session 8 closed
+== sw2.log

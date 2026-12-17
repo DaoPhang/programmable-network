@@ -1,0 +1,7 @@
+== sw1.log
+15:01:50 sw1 RESTCONF GET /.well-known/host-meta → 200   [84 bytes in, 258 bytes out]
+15:01:50 sw1 RESTCONF GET /restconf → 200   [110 bytes in, 277 bytes out]
+15:01:50 sw1 RESTCONF GET /restconf/data/example-vlans:vlans → 200   [135 bytes in, 387 bytes out]
+15:01:50 sw1 RESTCONF GET /restconf/data/example-vlans:vlans?content=config → 200   [150 bytes in, 333 bytes out]
+15:01:50 sw1 RESTCONF GET /restconf/data/example-vlans:ports/port=eth4/oper-status → 200   [157 bytes in, 201 bytes out]
+== sw2.log

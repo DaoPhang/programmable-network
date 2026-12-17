@@ -1,0 +1,28 @@
+== sw1.log
+14:59:16 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 404   [143 bytes in, 424 bytes out]
+14:59:16 sw1 NETCONF session 14 opened by 127.0.0.1:47898 (base:1.1, chunked framing)
+14:59:16 sw1 NETCONF session 14: <lock> → ok   [222 bytes in, 140 bytes out]
+14:59:16 sw1 NETCONF session 14: <edit-config> → ok   [526 bytes in, 140 bytes out]
+14:59:17 sw1 NETCONF session 14: <validate> → ok   [230 bytes in, 140 bytes out]
+14:59:17 sw1 NETCONF session 14: CONFIRMED COMMIT — rolls back in 60 s unless confirmed
+14:59:17 sw1 NETCONF session 14: <commit> → ok   [246 bytes in, 140 bytes out]
+14:59:17 sw1 NETCONF session 14: <unlock> → ok   [226 bytes in, 140 bytes out]
+14:59:17 sw1 NETCONF session 14: <get-config> → ok   [376 bytes in, 568 bytes out]
+14:59:21 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:26 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:31 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:36 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:41 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:46 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:51 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+14:59:57 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+15:00:02 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+15:00:07 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+15:00:12 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 200   [143 bytes in, 271 bytes out]
+15:00:17 sw1 ROLLBACK: no confirming commit within 60 s — running restored to what it was before the confirmed commit
+15:00:17 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 404   [143 bytes in, 424 bytes out]
+15:00:22 sw1 NETCONF session 14: <get-config> → ok   [376 bytes in, 454 bytes out]
+15:00:22 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 404   [143 bytes in, 424 bytes out]
+15:00:22 sw1 NETCONF session 14: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:00:22 sw1 NETCONF session 14 closed
+15:00:27 sw1 RESTCONF GET /restconf/data/example-vlans:vlans/vlan=30 → 404   [143 bytes in, 424 bytes out]

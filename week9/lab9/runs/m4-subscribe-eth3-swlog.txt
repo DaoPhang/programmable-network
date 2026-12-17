@@ -1,0 +1,7 @@
+== sw1.log
+15:02:22 sw1 gNMI Capabilities → OK   [0 bytes in, 56 bytes out]
+15:02:22 sw1 gNMI Subscribe STREAM: /ports/port[name=eth3]/oper-status (ON_CHANGE)
+15:02:25 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth3/enabled: running changed
+15:02:25 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth3/enabled → 204   [249 bytes in, 124 bytes out]
+15:02:28 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth3/enabled: running changed
+15:02:28 sw1 RESTCONF PATCH /restconf/data/example-vlans:ports/port=eth3/enabled → 204   [248 bytes in, 124 bytes out]

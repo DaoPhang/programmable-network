@@ -1,0 +1,14 @@
+$ python3 nc_vlan.py --hold-lock 120   (background, "terminal 3")
+Connected to sw1: NETCONF session 11
+:candidate supported? True
+
+--- lock: sent (42 bytes) ---
+<lock><target><candidate/></target></lock>
+
+--- lock: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:4e216f67-6a3e-4e7b-94d7-01cdbc5a9a2d">
+  <ok />
+</rpc-reply>
+
+Holding the candidate lock for 120 s (Ctrl-C to let go)…
+[exit 0]

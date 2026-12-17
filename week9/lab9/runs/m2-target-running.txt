@@ -1,0 +1,40 @@
+$ python3 nc_vlan.py --target running
+Connected to sw1: NETCONF session 8
+:candidate supported? True
+
+--- lock: sent (42 bytes) ---
+<lock><target><candidate/></target></lock>
+
+--- lock: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:36a1aca8-e6c5-46ec-a928-009f0a0251d7">
+  <ok />
+</rpc-reply>
+
+--- edit-config: sent (383 bytes) ---
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <vlans xmlns="urn:example:vlans">
+    <vlan xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="merge">
+      <id>30</id>
+      <name>cameras</name>
+    </vlan>
+  </vlans>
+  <ports xmlns="urn:example:vlans">
+    <port>
+      <name>eth3</name>
+      <access-vlan>30</access-vlan>
+    </port>
+  </ports>
+</config>
+
+--- edit-config: rpc-error (337 bytes) ---
+<rpc-error xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+    <error-type>protocol</error-type>
+    <error-tag>operation-not-supported</error-tag>
+    <error-severity>error</error-severity>
+    <error-message xml:lang="en">This device has no :writable-running capability: edit the candidate, then commit.</error-message>
+  </rpc-error>
+
+edit-config FAILED: operation-not-supported — This device has no :writable-running capability: edit the candidate, then commit.
+
+Discarded the candidate's changes: nothing was committed.
+[exit 1]

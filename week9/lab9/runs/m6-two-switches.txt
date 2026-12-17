@@ -1,0 +1,12 @@
+$ python3 two_switches.py
+sw1: editing the candidate and committing…
+sw1: committed
+sw2: editing the candidate and committing…
+sw2: FAILED — data-exists: Node "vlan" to be created already exists.
+
+What the network looks like now:
+  sw1: VLAN 30 is cameras
+  sw2: VLAN 30 is legacy-printers
+
+Each commit was all-or-nothing — on its own switch. The change as a whole wasn't.
+[exit 1]

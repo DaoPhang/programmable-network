@@ -1,0 +1,105 @@
+$ python3 nc_vlan.py --confirmed 60
+Connected to sw1: NETCONF session 14
+:candidate supported? True
+
+--- lock: sent (42 bytes) ---
+<lock><target><candidate/></target></lock>
+
+--- lock: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:c7bd411a-c119-445e-b4c4-9e5a92cb31f8">
+  <ok />
+</rpc-reply>
+
+--- edit-config: sent (383 bytes) ---
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <vlans xmlns="urn:example:vlans">
+    <vlan xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="merge">
+      <id>30</id>
+      <name>cameras</name>
+    </vlan>
+  </vlans>
+  <ports xmlns="urn:example:vlans">
+    <port>
+      <name>eth3</name>
+      <access-vlan>30</access-vlan>
+    </port>
+  </ports>
+</config>
+
+--- edit-config: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:ecce4ef6-32a5-4e20-9ca5-7e1f1479ab18">
+  <ok />
+</rpc-reply>
+
+--- validate: sent (50 bytes) ---
+<validate><source><candidate/></source></validate>
+
+--- validate: reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:efc78cd1-1f12-4cf4-b02c-6bd007ef40d3">
+  <ok />
+</rpc-reply>
+
+--- commit (confirmed): sent (66 bytes) ---
+<commit><confirmed/><confirm-timeout>60</confirm-timeout></commit>
+
+--- commit (confirmed): reply (140 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:39d84e15-5538-4f93-99f8-25061226043d">
+  <ok />
+</rpc-reply>
+
+--- get-config: sent (196 bytes) ---
+<get-config><source><running/></source><filter type="subtree">
+  <vlans xmlns="urn:example:vlans"/>
+  <ports xmlns="urn:example:vlans"><port><name>eth3</name></port></ports>
+</filter></get-config>
+
+--- get-config: reply (568 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:539480e0-c7bc-4335-af0f-e64d067169f7">
+  <data>
+    <vlans xmlns="urn:example:vlans">
+      <vlan>
+        <id>1</id>
+        <name>default</name>
+      </vlan>
+      <vlan>
+        <id>10</id>
+        <name>users</name>
+      </vlan>
+      <vlan>
+        <id>30</id>
+        <name>cameras</name>
+      </vlan>
+    </vlans>
+    <ports xmlns="urn:example:vlans">
+      <port>
+        <name>eth3</name>
+        <access-vlan>30</access-vlan>
+      </port>
+    </ports>
+  </data>
+</rpc-reply>
+
+The change is live, but only for 60 s unless confirmed. Not confirming it.
+Keeping this session open for 65 s — watch the switch's log, or read the VLANs from another terminal.
+
+--- get-config after the timeout: reply (454 bytes) ---
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:52a4cb05-c747-4a60-8ed6-699182b238d1">
+  <data>
+    <vlans xmlns="urn:example:vlans">
+      <vlan>
+        <id>1</id>
+        <name>default</name>
+      </vlan>
+      <vlan>
+        <id>10</id>
+        <name>users</name>
+      </vlan>
+    </vlans>
+    <ports xmlns="urn:example:vlans">
+      <port>
+        <name>eth3</name>
+      </port>
+    </ports>
+  </data>
+</rpc-reply>
+[exit 0]

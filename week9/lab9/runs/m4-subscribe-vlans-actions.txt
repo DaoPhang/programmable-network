@@ -1,0 +1,1 @@
+15:02:42 sending SIGINT (Ctrl-C) to subscriber pid 961

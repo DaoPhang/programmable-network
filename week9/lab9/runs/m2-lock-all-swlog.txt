@@ -1,0 +1,11 @@
+== sw1.log
+14:58:53 sw1 NETCONF session 11 opened by 127.0.0.1:40784 (base:1.1, chunked framing)
+14:58:53 sw1 NETCONF session 11: <lock> → ok   [222 bytes in, 140 bytes out]
+14:58:57 sw1 NETCONF session 12 opened by 127.0.0.1:40796 (base:1.1, chunked framing)
+14:58:57 sw1 NETCONF session 12: <lock> → lock-denied: Lock failed: the candidate is already locked by session 11.   [222 bytes in, 458 bytes out]
+14:58:57 sw1 NETCONF session 12: <close-session> → ok   [184 bytes in, 140 bytes out]
+14:58:57 sw1 NETCONF session 12 closed
+14:58:58 sw1 RESTCONF POST /restconf/data/example-vlans:vlans → 409   [373 bytes in, 388 bytes out]
+14:59:00 sw1 NETCONF session 11: <close-session> → ok   [184 bytes in, 140 bytes out]
+14:59:00 sw1 NETCONF session 11 closed
+== sw2.log

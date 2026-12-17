@@ -1,0 +1,40 @@
+== sw1.log
+15:05:05 sw1 NETCONF session 27 opened by 127.0.0.1:49720 (base:1.1, chunked framing)
+15:05:05 sw1 NETCONF session 27: <lock> → ok   [222 bytes in, 140 bytes out]
+15:05:05 sw1 NETCONF session 27: <edit-config> → ok   [473 bytes in, 140 bytes out]
+15:05:05 sw1 NETCONF session 27: <validate> → ok   [230 bytes in, 140 bytes out]
+15:05:05 sw1 NETCONF session 27: CONFIRMED COMMIT — rolls back in 30 s unless confirmed
+15:05:05 sw1 NETCONF session 27: <commit> → ok   [246 bytes in, 140 bytes out]
+15:05:05 sw1 NETCONF session 28 opened by 127.0.0.1:49732 (base:1.1, chunked framing)
+15:05:05 sw1 NETCONF session 28: <get-config> → ok   [329 bytes in, 277 bytes out]
+15:05:06 sw1 NETCONF session 28: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:05:06 sw1 NETCONF session 28 closed
+15:05:06 sw1 NETCONF session 27: COMMIT (confirms the pending commit)
+15:05:06 sw1 NETCONF session 27: <commit> → ok   [177 bytes in, 140 bytes out]
+15:05:06 sw1 NETCONF session 27: <unlock> → ok   [226 bytes in, 140 bytes out]
+15:05:06 sw1 NETCONF session 29 opened by 127.0.0.1:49736 (base:1.1, chunked framing)
+15:05:06 sw1 NETCONF session 29: <get-config> → ok   [329 bytes in, 277 bytes out]
+15:05:06 sw1 NETCONF session 29: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:05:06 sw1 NETCONF session 29 closed
+15:05:07 sw1 NETCONF session 27: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:05:07 sw1 NETCONF session 27 closed
+== sw2.log
+15:05:05 sw2 NETCONF session 10 opened by 127.0.0.1:42500 (base:1.1, chunked framing)
+15:05:05 sw2 NETCONF session 10: <lock> → ok   [222 bytes in, 140 bytes out]
+15:05:05 sw2 NETCONF session 10: <edit-config> → ok   [475 bytes in, 140 bytes out]
+15:05:05 sw2 NETCONF session 10: <validate> → ok   [230 bytes in, 140 bytes out]
+15:05:05 sw2 NETCONF session 10: CONFIRMED COMMIT — rolls back in 30 s unless confirmed
+15:05:05 sw2 NETCONF session 10: <commit> → ok   [246 bytes in, 140 bytes out]
+15:05:06 sw2 NETCONF session 11 opened by 127.0.0.1:42502 (base:1.1, chunked framing)
+15:05:06 sw2 NETCONF session 11: <get-config> → ok   [329 bytes in, 277 bytes out]
+15:05:06 sw2 NETCONF session 11: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:05:06 sw2 NETCONF session 11 closed
+15:05:06 sw2 NETCONF session 10: COMMIT (confirms the pending commit)
+15:05:06 sw2 NETCONF session 10: <commit> → ok   [177 bytes in, 140 bytes out]
+15:05:06 sw2 NETCONF session 10: <unlock> → ok   [226 bytes in, 140 bytes out]
+15:05:07 sw2 NETCONF session 12 opened by 127.0.0.1:42508 (base:1.1, chunked framing)
+15:05:07 sw2 NETCONF session 12: <get-config> → ok   [329 bytes in, 277 bytes out]
+15:05:07 sw2 NETCONF session 12: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:05:07 sw2 NETCONF session 12 closed
+15:05:07 sw2 NETCONF session 10: <close-session> → ok   [184 bytes in, 140 bytes out]
+15:05:07 sw2 NETCONF session 10 closed

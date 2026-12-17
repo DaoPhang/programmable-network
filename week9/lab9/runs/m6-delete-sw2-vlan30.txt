@@ -1,0 +1,3 @@
+$ curl -sk -u admin:admin -w [HTTP %{http_code}]\n -X DELETE https://sw2/restconf/data/example-vlans:vlans/vlan=30
+[HTTP 204]
+[exit 0]
