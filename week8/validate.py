@@ -11,6 +11,7 @@ Python instead of YANG doesn't count.
 Week 8 assignment starter: finish to_json(). Run it in the yanglab container (pip install pyyaml).
 """
 import argparse
+import datetime
 import json
 import pathlib
 import subprocess
@@ -29,10 +30,26 @@ def to_json(intent):
     Copy the values across as they are, even wrong ones: a VLAN 4095 in the YAML must reach
     yanglint as 4095, so that your model is what rejects it.
     """
-    # TODO: build and return the JSON your module expects. The top-level name carries the module
-    # name, as in the lab's example-vlans data: {"wic2005-intent:...": {...}}. Use the node names
-    # from your own module (pyang -f tree shows them).
-    raise NotImplementedError("to_json() isn't written yet")
+    # The module's node names are intent.yaml's own keys (student_id_last4, vlans, acl, and the
+    # fields of each entry), so the translation is: put the whole mapping inside the module's
+    # top-level container. Nothing is checked, renamed, dropped or defaulted here; a key the
+    # model doesn't know reaches yanglint too, and yanglint rejects it.
+    return {"wic2005-intent:intent": _plain(intent)}
+
+
+def _plain(value):
+    """A copy of the YAML value that json.dumps can write, with every value left as it was.
+
+    YAML reads some unquoted values as dates (2026-12-17), which JSON has no type for: they are
+    written back as the same text. Mapping keys become strings, as JSON requires.
+    """
+    if isinstance(value, dict):
+        return {str(k): _plain(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_plain(v) for v in value]
+    if isinstance(value, (datetime.date, datetime.datetime)):
+        return value.isoformat()
+    return value
 
 
 def validate(path, emit=None):
