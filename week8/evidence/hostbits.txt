@@ -1,0 +1,37 @@
+# yanglab: my intent with one src changed to 10.42.40.5/24 (host bits set)
+$ sed "s#src: 10.42.40.0/24#src: 10.42.40.5/24#" intent.yaml > /tmp/hostbits.yaml
+[exit 0]
+$ grep -n 10.42.40.5 /tmp/hostbits.yaml
+32:  - {action: permit, src: 10.42.40.5/24, dst: 10.42.20.0/24, protocol: udp, port: 5060, description: voice-sip}
+[exit 0]
+
+# the model accepts it, and libyang stores the canonical value
+$ python3 validate.py /tmp/hostbits.yaml --emit-json /tmp/hostbits.json
+VALID: /tmp/hostbits.yaml matches wic2005-intent.yang
+[exit 0]
+$ grep -n 10.42.40 /tmp/hostbits.json
+63:        "src": "10.42.40.5/24",
+[exit 0]
+$ yanglint -t config -f json wic2005-intent.yang /tmp/hostbits.json | grep -n 10.42.40
+64:        "src": "10.42.40.0/24",
+[exit 0]
+
+# the lab API, sent the same src (LAB_USERNAME and LAB_PASSWORD set in the environment)
+$ cat /tmp/post.py
+import os, requests
+API = "http://api:8000"
+t = requests.post(f"{API}/api/v1/auth/token", json={"username": os.environ["LAB_USERNAME"], "password": os.environ["LAB_PASSWORD"]}, timeout=5).json()["token"]
+body = {"action": "permit", "src": "10.42.40.5/24", "dst": "10.42.20.0/24", "protocol": "udp", "port": 5060, "description": "host-bits-test"}
+r = requests.post(f"{API}/api/v1/acl/entries", json=body, headers={"Authorization": f"Bearer {t}"}, timeout=5)
+print(r.status_code, r.text.strip())
+[exit 0]
+$ python3 /tmp/post.py
+422 {
+  "error": "src must be a network in CIDR form, such as 10.0.10.0/24"
+}
+[exit 0]
+
+# laptop: what the API logged during that run
+$ docker logs api 2>&1 | tail -n +7
+13:58:58 172.22.0.3 "POST /api/v1/auth/token HTTP/1.1" 200 -
+13:58:58 172.22.0.3 "POST /api/v1/acl/entries HTTP/1.1" 422 -
