@@ -1,0 +1,23 @@
+# yanglab, with LAB_USERNAME and LAB_PASSWORD set in the environment
+$ python3 sync.py intent.yaml --dry-run
+VALID: intent.yaml matches wic2005-intent.yang
+logged in as netops
+Plan:
+  PUT    VLAN 30 guests: create
+  PUT    VLAN 40 voice: create
+  PUT    VLAN 50 iot: create
+  PUT    VLAN 99 mgmt: rename from old-guest
+  POST   ACL entry: permit 10.42.10.0/24 -> 10.42.20.0/24 tcp/443 (users-reach-web)
+  POST   ACL entry: deny 10.42.30.0/24 -> 10.42.20.0/24 any (guests-blocked-from-servers)
+  POST   ACL entry: permit 10.42.99.0/24 -> 10.42.50.0/24 udp/161 (mgmt-snmp-to-iot)
+  POST   ACL entry: deny 10.42.50.0/24 -> 10.42.10.0/24 any (iot-no-users)
+  POST   ACL entry: permit 10.42.40.0/24 -> 10.42.20.0/24 udp/5060 (voice-sip)
+  4 VLAN put, 0 VLAN delete, 5 ACL add, 0 ACL delete
+Dry run: nothing was changed (2 requests, all reads).
+[exit 0]
+
+# laptop: what the API logged during that run (one line per request)
+$ docker logs api 2>&1 | tail -n +2
+13:43:24 172.22.0.3 "POST /api/v1/auth/token HTTP/1.1" 200 -
+13:43:24 172.22.0.3 "GET /api/v1/vlans HTTP/1.1" 200 -
+13:43:24 172.22.0.3 "GET /api/v1/acl/entries HTTP/1.1" 200 -
