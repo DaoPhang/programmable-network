@@ -1,0 +1,34 @@
+# laptop: requests the API has logged so far (one line per request)
+$ docker logs api 2>&1 | wc -l
+1
+
+# yanglab, with LAB_USERNAME and LAB_PASSWORD set in the environment
+$ echo $LAB_USERNAME; [ -n "$LAB_PASSWORD" ] && echo password set
+netops
+password set
+$ python3 sync.py tests/bad-vlan-4095.yaml --dry-run
+INVALID: tests/bad-vlan-4095.yaml does not match wic2005-intent.yang
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlans/id) (line 26)
+libyang err : List instance is missing its key "id". (/wic2005-intent:intent/vlans) (line 29)
+libyang err : Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+Stopped before any request to the API.
+[exit 1]
+
+# the same bad file, with no credentials at all
+$ env -u LAB_USERNAME -u LAB_PASSWORD python3 sync.py tests/bad-vlan-4095.yaml --dry-run
+INVALID: tests/bad-vlan-4095.yaml does not match wic2005-intent.yang
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlans/id) (line 26)
+libyang err : List instance is missing its key "id". (/wic2005-intent:intent/vlans) (line 29)
+libyang err : Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+Stopped before any request to the API.
+[exit 1]
+
+# for contrast: a valid intent with no credentials gets past the model and stops at the login
+$ env -u LAB_USERNAME -u LAB_PASSWORD python3 sync.py intent.yaml --dry-run
+VALID: intent.yaml matches wic2005-intent.yang
+Set LAB_USERNAME and LAB_PASSWORD in the environment first.
+[exit 1]
+
+# laptop: requests the API has logged now
+$ docker logs api 2>&1 | wc -l
+1
