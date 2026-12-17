@@ -13,6 +13,11 @@ module wic2005-intent {
      Node names are the keys used in intent.yaml, so validate.py only has to
      wrap the YAML in the top-level container.";
 
+  revision 2026-12-18 {
+    description
+      "Revision 2: an optional log flag on ACL entries.";
+  }
+
   revision 2026-12-17 {
     description
       "Initial revision: the rules from intent.yaml's comments.";
@@ -135,6 +140,12 @@ module wic2005-intent {
         }
         description
           "Destination port. Only for tcp or udp entries.";
+      }
+      leaf log {
+        type boolean;
+        description
+          "True to log the packets this entry matches. Optional: an entry
+           without it is the same as in revision 1.";
       }
     }
   }
