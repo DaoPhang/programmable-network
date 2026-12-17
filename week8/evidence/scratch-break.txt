@@ -1,0 +1,35 @@
+# my intent, turned into JSON by validate.py
+$ python3 validate.py intent.yaml --emit-json /tmp/intent.json
+VALID: intent.yaml matches wic2005-intent.yang
+[exit 0]
+
+# checked against revision 1 (old/) and revision 2: both accept it
+$ yanglint -t config old/wic2005-intent.yang /tmp/intent.json && echo VALID
+VALID
+[exit 0]
+$ yanglint -t config wic2005-intent.yang /tmp/intent.json && echo VALID
+VALID
+[exit 0]
+
+# checked against the scratch copy, where src is renamed to source
+$ yanglint -t config scratch/wic2005-intent.yang /tmp/intent.json && echo VALID
+libyang err : Node "src" not found as a child of "acl" node. (/wic2005-intent:intent/acl) (line 33)
+libyang err : Node "src" not found as a child of "acl" node. (/wic2005-intent:intent/acl) (line 41)
+libyang err : Node "src" not found as a child of "acl" node. (/wic2005-intent:intent/acl) (line 48)
+libyang err : Node "src" not found as a child of "acl" node. (/wic2005-intent:intent/acl) (line 56)
+libyang err : Node "src" not found as a child of "acl" node. (/wic2005-intent:intent/acl) (line 63)
+libyang err : Mandatory node "source" instance does not exist. (/wic2005-intent:intent/acl[description='guests-blocked-from-servers'])
+libyang err : Mandatory node "source" instance does not exist. (/wic2005-intent:intent/acl[description='iot-no-users'])
+libyang err : Mandatory node "source" instance does not exist. (/wic2005-intent:intent/acl[description='mgmt-snmp-to-iot'])
+libyang err : Mandatory node "source" instance does not exist. (/wic2005-intent:intent/acl[description='users-reach-web'])
+libyang err : Mandatory node "source" instance does not exist. (/wic2005-intent:intent/acl[description='voice-sip'])
+YANGLINT[E]: Failed to parse input data file "/tmp/intent.json".
+[exit 1]
+
+# where sync.py reads src
+$ grep -n "src" sync.py
+100:        entry["src"],
+162:    action, src, dst, protocol, port, description = key
+164:    return f"{action} {src} -> {dst} {where} ({description})"
+192:        body = {k: e[k] for k in ("action", "src", "dst") }
+[exit 0]

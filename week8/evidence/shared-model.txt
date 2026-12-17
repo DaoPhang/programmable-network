@@ -1,0 +1,50 @@
+# A class-wide version of my module, in /tmp/shared: the address pattern no longer has 10.42,
+# and a must on each ACL entry takes NN from student_id_last4 instead
+$ diff -u wic2005-intent.yang /tmp/shared/wic2005-intent.yang | tail -n +3
+@@ -33,7 +33,7 @@
+ 
+   typedef owner-prefix {
+     type inet:ipv4-prefix {
+-      pattern '10\.42\.[0-9]+\.[0-9]+/(1[6-9]|2[0-9]|3[0-2])' {
++      pattern '[0-9.]+/(1[6-9]|2[0-9]|3[0-2])' {
+         error-message
+           "An address must be a prefix inside 10.42.0.0/16, written with a length from 16 to 32.";
+       }
+@@ -90,6 +90,10 @@
+ 
+     list acl {
+       key "description";
++      must "starts-with(src, concat('10.', number(substring(/intent/student_id_last4, 3, 2)), '.'))"
++         + " and starts-with(dst, concat('10.', number(substring(/intent/student_id_last4, 3, 2)), '.'))" {
++        error-message "src and dst must be inside 10.NN.0.0/16, NN taken from student_id_last4.";
++      }
+       min-elements 4;
+       description
+         "The ACL entries. The key is the description, so every entry has
+[exit 0]
+$ pyang --strict /tmp/shared/wic2005-intent.yang && echo CLEAN
+CLEAN
+[exit 0]
+
+# my intent as it is (student_id_last4 6042, addresses in 10.42)
+$ python3 validate.py intent.yaml --emit-json /tmp/shared/6042.json
+VALID: intent.yaml matches wic2005-intent.yang
+[exit 0]
+$ yanglint -t config /tmp/shared/wic2005-intent.yang /tmp/shared/6042.json && echo VALID
+VALID
+[exit 0]
+
+# the same intent claiming another ID (4207, so NN = 7): the 10.42 addresses no longer fit
+$ sed s/\"6042\"/\"4207\"/ /tmp/shared/6042.json > /tmp/shared/4207.json
+[exit 0]
+$ grep -n student_id_last4 /tmp/shared/4207.json
+3:    "student_id_last4": "4207",
+[exit 0]
+$ yanglint -t config /tmp/shared/wic2005-intent.yang /tmp/shared/4207.json && echo VALID
+libyang err : src and dst must be inside 10.NN.0.0/16, NN taken from student_id_last4. (/wic2005-intent:intent/acl[description='guests-blocked-from-servers'])
+libyang err : src and dst must be inside 10.NN.0.0/16, NN taken from student_id_last4. (/wic2005-intent:intent/acl[description='iot-no-users'])
+libyang err : src and dst must be inside 10.NN.0.0/16, NN taken from student_id_last4. (/wic2005-intent:intent/acl[description='mgmt-snmp-to-iot'])
+libyang err : src and dst must be inside 10.NN.0.0/16, NN taken from student_id_last4. (/wic2005-intent:intent/acl[description='users-reach-web'])
+libyang err : src and dst must be inside 10.NN.0.0/16, NN taken from student_id_last4. (/wic2005-intent:intent/acl[description='voice-sip'])
+YANGLINT[E]: Failed to parse input data file "/tmp/shared/4207.json".
+[exit 1]
