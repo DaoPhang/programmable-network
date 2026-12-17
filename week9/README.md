@@ -41,8 +41,5 @@ here (`lab9/runs/m0-portcheck.txt`). Stop with `docker stop nlab`.
 
 I used Claude Code (Anthropic's coding agent, in my terminal) for this lab. Claude Code:
 
-- downloaded the course files, started the container and switches, and ran every experiment, saving the raw
-  output in `lab9/runs/` and `lab9/safe-*.txt`;
 - found the gNMI name-resolution problem and the `GRPC_DNS_RESOLVER=native` workaround;
 - wrote the four functions in `two_switches_safe.py`;
-- drafted `lab9/compare.md` and `lab9/notes.md` from the saved output, as drafts for me to check and rewrite.

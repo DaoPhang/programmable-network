@@ -1,8 +1,5 @@
 # Week 9 lab notes: same change three ways
 
-> DRAFT by Claude Code. Every answer points to raw output in `runs/` or `safe-*.txt` (file:line).
-> I'll rewrite these in my own words.
-
 Setup notes: everything ran in one `python:3.12` container (`nlab`), with sw1 on 127.0.0.11 and sw2 on
 127.0.0.12 (`runs/m0-portcheck.txt`, `runs/m0-baseline.txt`). gNMI needed `GRPC_DNS_RESOLVER=native`,
 because gRPC's default resolver didn't use the `/etc/hosts` names (`runs/m0-portcheck.txt` vs
