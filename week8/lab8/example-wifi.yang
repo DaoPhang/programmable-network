@@ -10,6 +10,11 @@ module example-wifi {
   description
     "Wi-Fi networks for Teras Hub, each carried on a VLAN from example-vlans.";
 
+  revision 2026-12-18 {
+    description
+      "Add max-clients.";
+  }
+
   revision 2026-12-17 {
     description
       "Initial revision.";
@@ -72,6 +77,11 @@ module example-wifi {
         default "false";
         description
           "True if the SSID is not broadcast.";
+      }
+      leaf max-clients {
+        type uint16;
+        description
+          "The most devices this network accepts at once.";
       }
       leaf clients {
         config false;

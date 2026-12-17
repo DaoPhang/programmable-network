@@ -325,3 +325,188 @@ libyang err : A secured network needs a passphrase. (/example-wifi:wifi/network[
 YANGLINT[E]: Failed to parse input data file "/tmp/wifi-default-sec.json".
 [exit 1]
 ~~~
+
+## Step 6: configuration or state?
+
+~~~
+$ yanglint -t config example-vlans.yang vlans-state.json
+libyang err : Unexpected data state node "member-count" found. (/example-vlans:vlans/vlan[id='10']/member-count) (line 7)
+libyang err : Unexpected data state node "oper-status" found. (/example-vlans:ports/port[name='eth1']/oper-status) (line 22)
+YANGLINT[E]: Failed to parse input data file "vlans-state.json".
+[exit 1]
+$ yanglint example-vlans.yang vlans-state.json && echo VALID
+VALID
+$ yanglint -p $M $IF interfaces.json
+libyang err : Mandatory node "admin-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+libyang err : Mandatory node "oper-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+libyang err : Mandatory node "if-index" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+libyang err : Mandatory node "discontinuity-time" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1']/statistics)
+libyang err : Mandatory node "admin-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0'])
+libyang err : Mandatory node "oper-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0'])
+libyang err : Mandatory node "if-index" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0'])
+libyang err : Mandatory node "discontinuity-time" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0']/statistics)
+YANGLINT[E]: Failed to parse input data file "interfaces.json".
+[exit 1]
+~~~
+
+- With `-t config`, the file is treated as a configuration datastore (`<running>`, `<candidate>`).
+  State nodes (`config false`) aren't allowed there, so `member-count` and `oper-status` are
+  "unexpected data state node".
+- Without `-t config`, the file is treated as all of a device's data, as in `<operational>`.
+  `vlans-state.json` is then valid. `interfaces.json` fails, because a device must report the
+  state leaves the model makes mandatory (`admin-status`, `oper-status`, `if-index`,
+  `statistics/discontinuity-time`), and the file holds configuration only.
+
+`wifi-clients.json` is `wifi-good.json` with `"clients": 12` added to the `Staff` network:
+
+~~~
+$ yanglint -t config example-wifi.yang wifi-clients.json && echo VALID
+libyang err : Unexpected data state node "clients" found. (/example-wifi:wifi/network[ssid='Staff']/clients) (line 18)
+YANGLINT[E]: Failed to parse input data file "wifi-clients.json".
+[exit 1]
+$ yanglint example-wifi.yang wifi-clients.json && echo VALID
+VALID
+~~~
+
+Which datastore? The file I write (`wifi-good.json`, configuration only) belongs in a
+configuration datastore: `<candidate>`, then `<running>` once committed. The device's answer, with
+`clients` filled in, comes from `<operational>`, which holds the applied configuration plus state.
+
+## Step 7: models change
+
+I saved the first version in `old/`, then added revision `2026-12-18` and an optional leaf
+`max-clients` (`uint16`):
+
+~~~
+$ mkdir -p old && cp example-wifi.yang old/
+$ pyang --strict example-wifi.yang && echo CLEAN
+CLEAN
+$ diff -u old/example-wifi.yang example-wifi.yang
+@@ -10,6 +10,11 @@
+   description
+     "Wi-Fi networks for Teras Hub, each carried on a VLAN from example-vlans.";
+ 
++  revision 2026-12-18 {
++    description
++      "Add max-clients.";
++  }
++
+   revision 2026-12-17 {
+     description
+       "Initial revision.";
+@@ -73,6 +78,11 @@
+         description
+           "True if the SSID is not broadcast.";
+       }
++      leaf max-clients {
++        type uint16;
++        description
++          "The most devices this network accepts at once.";
++      }
+       leaf clients {
+         config false;
+         type uint32;
+$ pyang -P . --check-update-from old/example-wifi.yang example-wifi.yang && echo COMPATIBLE
+COMPATIBLE
+~~~
+
+Then three breaking changes, one at a time. Each was made in its own copy (`/tmp/b1` to
+`/tmp/b3`) of the new module, so the real `example-wifi.yang` was never changed and each change
+was undone before the next:
+
+~~~
+### breaking change 1: passphrase mandatory
+$ diff -u example-wifi.yang /tmp/b1/example-wifi.yang
+@@ -59,6 +59,7 @@
+         type string {
+           length "8..63";
+         }
++        mandatory true;
+         description
+$ pyang -P . --check-update-from old/example-wifi.yang /tmp/b1/example-wifi.yang && echo COMPATIBLE
+/tmp/b1/example-wifi.yang:62: error: the mandatory 'true' is illegally added
+[exit 1]
+
+### breaking change 2: remove hidden
+$ diff -u example-wifi.yang /tmp/b2/example-wifi.yang
+@@ -72,12 +72,6 @@
+-      leaf hidden {
+-        type boolean;
+-        default "false";
+-        description
+-          "True if the SSID is not broadcast.";
+-      }
+$ pyang -P . --check-update-from old/example-wifi.yang /tmp/b2/example-wifi.yang && echo COMPATIBLE
+/tmp/b2/example-wifi.yang:26: error: the leaf 'hidden', defined at old/example-wifi.yang:70 is illegally removed
+[exit 1]
+
+### breaking change 3: passphrase narrowed to 12..63
+$ diff -u example-wifi.yang /tmp/b3/example-wifi.yang
+@@ -57,7 +57,7 @@
+       leaf passphrase {
+         type string {
+-          length "8..63";
++          length "12..63";
+         }
+$ pyang -P . --check-update-from old/example-wifi.yang /tmp/b3/example-wifi.yang && echo COMPATIBLE
+COMPATIBLE
+[exit 0]
+~~~
+
+(The diff headers with file times are left out above.)
+
+pyang caught changes 1 (mandatory added) and 2 (leaf removed), and passed change 3 as compatible.
+The lecture's Part 6 table lists all three as breaking ("Making an existing leaf mandatory",
+"Removing or renaming a node", "Narrowing a range or a length"), so it should have caught all
+three. In this pyang version, the update check did not catch a narrowed `length`.
+
+Change 3 does break existing data. A 10-character passphrase is valid under the old module and
+rejected by the narrowed one:
+
+~~~
+$ grep passphrase /tmp/wifi-short-pass.json
+        "passphrase": "ten-chars!",
+$ yanglint -t config -p . old/example-wifi.yang /tmp/wifi-short-pass.json && echo VALID
+VALID
+$ cd /tmp/b3 && yanglint -t config example-wifi.yang /tmp/wifi-short-pass.json && echo VALID
+libyang err : Unsatisfied length - string "ten-chars!" length is not allowed. (/example-wifi:wifi/network[ssid='Staff']/passphrase) (line 19)
+libyang err : A secured network needs a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "/tmp/wifi-short-pass.json".
+[exit 1]
+~~~
+
+(`/tmp/wifi-short-pass.json` is `wifi-good.json` with the Staff passphrase replaced by
+`ten-chars!`; `example-vlans.yang` was copied into `/tmp/b3` so yanglint could find it.)
+
+## Wrap-up (DRAFT answers, to rewrite in my own words)
+
+1. **Why is `type` an identityref, not an enumeration?** An enumeration is closed: adding a
+   value means a new revision of the module that defines it. An identityref only names a base
+   (`if:interface-type`, line 68 of ietf-interfaces), and any module can derive new identities from
+   it. IANA keeps its own module, `iana-if-type`, and can add new interface types there (such as
+   `ethernetCsmacd`, line 163) without changing or re-publishing `ietf-interfaces`. Step 3 showed
+   that the check is still strict: `iana-if-type:ethernet` was rejected because no such identity exists.
+2. **Why is IPv4 added by an augment in a separate module?** It keeps `ietf-interfaces` small
+   and generic: not every interface has IPv4, and IP isn't the only thing that sits on an
+   interface. `ietf-ip` (RFC 8344) adds `ipv4`/`ipv6` into the interface list from outside
+   (`augment /if:interfaces/if:interface`), so the two can be published, revised and implemented
+   separately. A device that has no IP support simply doesn't implement `ietf-ip`. The `ip:`
+   prefix in the tree shows which nodes came from the augment.
+3. **What does `interfaces.json` lack as a device's full data, and who supplies it?** The state
+   leaves that the model makes mandatory in `<operational>`: `admin-status`, `oper-status`,
+   `if-index` and `statistics/discontinuity-time` for each interface (Step 6). Only the device
+   knows those values, so the device supplies them. A client can't set them, which is why the
+   same file is valid as configuration.
+4. **Which mistakes does `pyang --strict` find, and which only yanglint?** pyang checks the
+   module itself: syntax, unknown statements, bad types or ranges in the schema, broken
+   references between modules, and things like a missing key on a config list. yanglint checks data
+   against the module: a value out of range (prefix length 33, VLAN 5000), a pattern mismatch
+   (`Guest WiFi`), an unknown identity, a missing key, a failed `must`, a dangling leafref. pyang
+   can't find the second kind because it never sees data: these errors are only about values,
+   and a module can be correct while a data file is wrong.
+5. **Which breaking change did `--check-update-from` miss, and what would catch it?** Narrowing
+   `passphrase` from `8..63` to `12..63`. It came out as COMPATIBLE, although the lecture's table
+   lists narrowing a length as breaking. Data catches it: keep a set of data files that were
+   valid under the old revision and run them through yanglint against the new one. A 10-character
+   passphrase passed the old module and failed the new one above. A reviewer reading the diff
+   against the Part 6 table would also see it.
