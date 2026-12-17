@@ -1,0 +1,33 @@
+# TEST: breaks one rule: VLAN names only letters, digits, - or _
+# Week 7 intent: the whole truth for what the lab API should hold.
+# Student ID suffix 6042, so NN = 42 and the address block is 10.42.0.0/16.
+# sync.py removes anything on the API that is not listed here, except VLAN 1.
+#
+# Rules (Week 8: every one is enforced by wic2005-intent.yang, not by Python):
+# - student_id_last4: exactly 4 digits.
+# - vlans: ids from 2 to 4094, each listed once; at least 6 VLANs.
+# - VLAN names: 1 to 32 characters, only letters, digits, - or _.
+# - acl: at least 4 entries; every entry has a description, and descriptions are unique.
+# - action: permit or deny.
+# - src and dst: only from 10.42.0.0/16, always written as a prefix with a length
+#   (10.42.20.10/32, not 10.42.20.10).
+# - at least one permit entry, at least one deny entry, and at least one entry with a port.
+# - protocol: tcp, udp, icmp or any (any if it's not given).
+# - port: only on tcp or udp entries, from 1 to 65535.
+
+student_id_last4: "6042"
+
+vlans:
+  - {id: 10, name: users}
+  - {id: 20, name: servers}
+  - {id: 30, name: "guest wifi"}
+  - {id: 40, name: voice}
+  - {id: 50, name: iot}
+  - {id: 99, name: mgmt}
+
+acl:
+  - {action: permit, src: 10.42.10.0/24, dst: 10.42.20.0/24, protocol: tcp, port: 443, description: users-reach-web}
+  - {action: deny, src: 10.42.30.0/24, dst: 10.42.20.0/24, protocol: any, description: guests-blocked-from-servers}
+  - {action: permit, src: 10.42.99.0/24, dst: 10.42.50.0/24, protocol: udp, port: 161, description: mgmt-snmp-to-iot}
+  - {action: deny, src: 10.42.50.0/24, dst: 10.42.10.0/24, protocol: any, description: iot-no-users}
+  - {action: permit, src: 10.42.40.0/24, dst: 10.42.20.0/24, protocol: udp, port: 5060, description: voice-sip}
