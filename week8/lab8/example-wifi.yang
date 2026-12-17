@@ -1,0 +1,84 @@
+module example-wifi {
+  yang-version 1.1;
+  namespace "urn:example:wifi";
+  prefix wf;
+
+  import example-vlans {
+    prefix vl;
+  }
+
+  description
+    "Wi-Fi networks for Teras Hub, each carried on a VLAN from example-vlans.";
+
+  revision 2026-12-17 {
+    description
+      "Initial revision.";
+  }
+
+  container wifi {
+    description
+      "The Wi-Fi networks.";
+    list network {
+      key "ssid";
+      must "security = 'open' or passphrase" {
+        error-message "A secured network needs a passphrase.";
+      }
+      description
+        "One Wi-Fi network.";
+      leaf ssid {
+        type string {
+          length "1..32";
+        }
+        description
+          "The network name.";
+      }
+      leaf vlan {
+        type leafref {
+          path "/vl:vlans/vl:vlan/vl:id";
+        }
+        mandatory true;
+        description
+          "The VLAN that carries this network; it must exist in example-vlans.";
+      }
+      leaf security {
+        type enumeration {
+          enum open;
+          enum wpa2-personal;
+          enum wpa3-personal;
+        }
+        default "wpa3-personal";
+        description
+          "How clients authenticate.";
+      }
+      leaf passphrase {
+        type string {
+          length "8..63";
+        }
+        description
+          "The pre-shared key. Required unless security is open (see the must on the list).";
+      }
+      leaf-list bands {
+        type enumeration {
+          enum "2.4";
+          enum "5";
+          enum "6";
+        }
+        min-elements 1;
+        description
+          "The radio bands, in GHz.";
+      }
+      leaf hidden {
+        type boolean;
+        default "false";
+        description
+          "True if the SSID is not broadcast.";
+      }
+      leaf clients {
+        config false;
+        type uint32;
+        description
+          "How many devices are connected now, as reported by the device.";
+      }
+    }
+  }
+}

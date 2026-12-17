@@ -256,3 +256,72 @@ rejects each bad file:
 | `vlans-bad-name.json` | name `"Guest WiFi"` (capitals and a space) | `pattern '[a-z][a-z0-9-]*';` on `name` (line 34) |
 | `vlans-bad-voice.json` | voice VLAN 20 with no `qos-priority` | `must "not(purpose = 'voice') or qos-priority"` on `list vlan` (line 25); its `error-message` is the text yanglint printed |
 | `vlans-bad-port.json` | `eth1` on access VLAN 30, which doesn't exist | `type leafref { path "/vl:vlans/vl:vlan/vl:id"; }` on `access-vlan` (line 72) |
+
+## Step 5: write my own module (`example-wifi.yang`)
+
+The module follows the page's specification:
+
+| Spec | How it's written |
+|---|---|
+| module, namespace, prefix, revision, import | `module example-wifi`, `urn:example:wifi`, `wf`, `revision 2026-12-17`, `import example-vlans { prefix vl; }` |
+| `wifi` → `network`, keyed by `ssid` | `container wifi { list network { key "ssid"; ... } }` |
+| `ssid` 1 to 32 characters | `type string { length "1..32"; }` |
+| `vlan` required, must exist | `type leafref { path "/vl:vlans/vl:vlan/vl:id"; } mandatory true;` |
+| `security`, default `wpa3-personal` | `enumeration` of `open`, `wpa2-personal`, `wpa3-personal`, `default "wpa3-personal"` |
+| `passphrase` 8 to 63, required unless open | `length "8..63"`, plus `must "security = 'open' or passphrase"` on the list |
+| `bands` one or more of 2.4, 5, 6 | `leaf-list` of `enumeration` `"2.4"`, `"5"`, `"6"`, `min-elements 1` |
+| `hidden` default false | `type boolean; default "false";` |
+| `clients` reported by the device | `config false; type uint32;` |
+
+The passphrase rule is a `must` on the list, not `mandatory` on the leaf, because it depends on
+another leaf. It is written as "open, or there is a passphrase" so a missing `security` still
+counts as secured: yanglint fills in the default `wpa3-personal` before checking the `must`.
+
+~~~
+$ pyang --strict example-wifi.yang && echo CLEAN
+CLEAN
+$ pyang -f tree example-wifi.yang
+module: example-wifi
+  +--rw wifi
+     +--rw network* [ssid]
+        +--rw ssid          string
+        +--rw vlan          -> /vl:vlans/vlan/id
+        +--rw security?     enumeration
+        +--rw passphrase?   string
+        +--rw bands*        enumeration
+        +--rw hidden?       boolean
+        +--ro clients?      uint32
+$ yanglint -t config example-wifi.yang wifi-good.json && echo VALID
+VALID
+~~~
+
+The tree is the same as the one on the page, line for line.
+
+My two bad files, each breaking one rule:
+
+- `wifi-bad-1.json`: network `Staff` with `security` `wpa2-personal` and no `passphrase`.
+- `wifi-bad-2.json`: network `Cafe-Guest` on VLAN 42, which isn't in the file's VLANs (10 and 30).
+
+~~~
+$ yanglint -t config example-wifi.yang wifi-bad-1.json && echo VALID
+libyang err : A secured network needs a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "wifi-bad-1.json".
+[exit 1]
+$ yanglint -t config example-wifi.yang wifi-bad-2.json && echo VALID
+libyang err : Invalid leafref value "42" - no target instance "/vl:vlans/vl:vlan/vl:id" with the same value. (/example-wifi:wifi/network[ssid='Cafe-Guest']/vlan)
+YANGLINT[E]: Failed to parse input data file "wifi-bad-2.json".
+[exit 1]
+~~~
+
+An extra test of the `must` (the lecture's "must is code, test it"): a network with no `security`
+and no `passphrase`. It must be rejected, because the default is `wpa3-personal`:
+
+~~~
+$ cat /tmp/wifi-default-sec.json
+{"example-vlans:vlans": {"vlan": [{"id": 10, "name": "users"}]},
+ "example-wifi:wifi": {"network": [{"ssid": "Staff", "vlan": 10, "bands": ["5"]}]}}
+$ yanglint -t config example-wifi.yang /tmp/wifi-default-sec.json && echo VALID
+libyang err : A secured network needs a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "/tmp/wifi-default-sec.json".
+[exit 1]
+~~~
