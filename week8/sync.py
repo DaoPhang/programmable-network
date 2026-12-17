@@ -4,6 +4,9 @@
     python3 sync.py intent.yaml --dry-run     # print the plan, change nothing
     python3 sync.py intent.yaml               # plan, apply, then check
 
+The intent is checked against wic2005-intent.yang (validate.py) first. An invalid intent stops
+here, before the login and before any request to the API.
+
 Environment: LAB_API_URL (default http://api:8000), LAB_USERNAME, LAB_PASSWORD.
 No token or password is written in this file.
 """
@@ -17,7 +20,9 @@ import uuid
 import requests
 import yaml
 
-API = os.environ.get("LAB_API_URL", "http://api:8000")
+from validate import validate
+
+API =os.environ.get("LAB_API_URL", "http://api:8000")
 DEFAULT_VLAN = 1  # the API owns VLAN 1; it is never created, changed or deleted
 
 
@@ -101,24 +106,16 @@ def acl_key(entry):
 
 
 def load_intent(path):
-    """Read intent.yaml and reject anything the API would refuse anyway."""
+    """Read intent.yaml into {vlan id: name} and the list of ACL entries.
+
+    It checks nothing: main() has already run validate(), and every rule (VLAN ids 2 to 4094 and
+    unique, a port only on tcp or udp, unique descriptions so no entry is listed twice, ...)
+    lives in wic2005-intent.yang.
+    """
     with open(path) as f:
         intent = yaml.safe_load(f)
-    vlans = {}
-    for v in intent.get("vlans", []):
-        vid = v["id"]
-        if vid == DEFAULT_VLAN:
-            sys.exit("intent.yaml lists VLAN 1, which belongs to the API: remove it.")
-        if vid in vlans:
-            sys.exit(f"intent.yaml lists VLAN {vid} twice.")
-        vlans[vid] = v["name"]
-    acl = []
-    for e in intent.get("acl", []):
-        if e.get("port") is not None and e.get("protocol", "any") not in ("tcp", "udp"):
-            sys.exit(f"ACL entry '{e.get('description', '')}': a port needs protocol tcp or udp.")
-        if acl_key(e) in [acl_key(x) for x in acl]:
-            sys.exit(f"ACL entry '{e.get('description', '')}' is listed twice.")
-        acl.append(e)
+    vlans = {v["id"]: v["name"] for v in intent["vlans"]}
+    acl = list(intent["acl"])
     return vlans, acl
 
 
@@ -223,6 +220,15 @@ def main():
     ap.add_argument("intent", help="the intent file, for example intent.yaml")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and change nothing")
     args = ap.parse_args()
+
+    # The gate: nothing below runs, so no login and no request, unless the model accepts the intent.
+    ok, why = validate(args.intent)
+    if not ok:
+        print(f"INVALID: {args.intent} does not match wic2005-intent.yang")
+        print(why)
+        print("Stopped before any request to the API.")
+        sys.exit(1)
+    print(f"VALID: {args.intent} matches wic2005-intent.yang")
 
     want_vlans, want_acl = load_intent(args.intent)
     client = Client()
