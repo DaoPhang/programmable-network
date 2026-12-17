@@ -273,3 +273,8 @@ under Level 3 (Open). Claude Code wrote:
 - `wic2005-intent.yang`;
 - `to_json()` in `validate.py`;
 - the gate in `sync.py`.
+
+Claude Code also drafted my G5 answers, and ran the checks they point to (`hostbits.txt`,
+`shared-model.txt` and `scratch-break.txt` in `evidence/`). Then it rewrote the answers in a
+conversational style that I described to it, because I wanted them to sound like how I'd explain
+it in class. I reviewed and edited them after that.
